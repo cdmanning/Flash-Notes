@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Notepad",
+  "description": "Write down notes when you want and only a click away.",
+  "version": "1.0",
+  "author": "ChaseFun Development",  
+
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+
+
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+ },
+
+
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_popup": "popup//popup/popup.html",
+    "default_title": "Notepad"
+  },
+
+
+  "permissions": ["scripting", "storage", "activeTab", "bookmarks"],
+
+
+  "content_scripts": [
+    {
+      "run_at": "document_end",
+      "js": [
+        "scripts/content-script.js"
+      ],
+      "matches": [
+        "https://*/*"
+      ]
+    },
+    {
+      "run_at": "document_end",
+      "js": [
+        "scripts/content-script.js"
+      ],
+      "matches": [
+        "http://*/*"
+      ]
+    }
+  ]
+
+
+}
