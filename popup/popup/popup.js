@@ -101,6 +101,38 @@ document.addEventListener('DOMContentLoaded', function () {
     })
 
 
+
+    TODO
+    function cutSelectedText() {
+        const selectedText = window.getSelection().toString();
+        let start = textArea.selectionStart;
+        let end = textArea.selectionEnd;
+        let text = textArea.value;
+        if (selectedText) {
+          copySelectedText()
+          // Remove the selected text
+          textArea.value = text.substring(0, start) + text.substring(end);
+          // Reset the cursor to the end of the textarea
+          textArea.setSelectionRange(start, start);
+        }
+      }
+
+
+
+
+    function copySelectedText() {
+        const selectedText = window.getSelection().toString();
+        if (selectedText) {
+          const tempInput = document.createElement('input');
+          tempInput.value = selectedText;
+          tempInput.style.position = 'absolute'; 
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        }
+      }
+
     /* Edit Menu */
     var UndoButton = document.getElementById("undo-btn");
     UndoButton.addEventListener('click', function () {
@@ -111,7 +143,17 @@ document.addEventListener('DOMContentLoaded', function () {
         redo()
     })
     var CutButton  = document.getElementById("cut-btn");
+    CutButton.addEventListener('click', function () {
+    
+    })
     var CopyButton = document.getElementById("copy-btn");
+    CopyButton.addEventListener('click', function () {
+        copySelectedText();
+    })
+
+
+
+
     var PasteButton = document.getElementById("paste-btn");
     var DeleteButton = document.getElementById("delete-btn");
     var SelectAllButton  = document.getElementById("selectall-btn");

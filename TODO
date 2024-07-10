@@ -1,0 +1,1 @@
+Check if undo/redo state is diffrent that previous state and if not then don't add it to the stack
