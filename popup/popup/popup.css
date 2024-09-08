@@ -21,6 +21,7 @@
 
     /* User Settings */
     --font-size: 14px;
+    
 }
 
 * {
@@ -145,6 +146,7 @@ textarea {
     outline: none;
     border: 0;
     resize: none;
+    width: 693px;
 }
 
 

@@ -29,7 +29,7 @@
   },
 
 
-  "permissions": ["scripting", "storage", "activeTab", "bookmarks"],
+  "permissions": ["scripting", "storage", "activeTab", "bookmarks", "clipboardRead", "clipboardWrite"],
 
 
   "content_scripts": [
