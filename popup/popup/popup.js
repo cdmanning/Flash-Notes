@@ -3,8 +3,7 @@ const textArea = document.getElementById('notes');
 
 
 
-/* Button Functions Section */
-
+/* Button Functions Callable Section */
 function print(content) {
     w = window.open();
     w.document.write(content);
@@ -27,6 +26,16 @@ function download(data, filename, type) {
             window.URL.revokeObjectURL(url);
         }, 0);
     }
+}
+function getClipboard() {
+    var placeholder = document.createElement('textarea');
+    placeholder.style.position = "absolute"
+    document.body.appendChild(placeholder);
+    placeholder.focus();
+    document.execCommand('paste');
+    var value = placeholder.value;
+    document.body.removeChild(placeholder)
+    return value;
 }
 function deleteSelectedText() {
     const selectedText = window.getSelection().toString();
@@ -70,15 +79,43 @@ function copySelectedText() {
 
 
 
+function updateCSStoMatchSettings() {
+    settings = JSON.parse(localStorage.getItem('settings'))
+    textArea.style.fontSize = settings.fontSize
+    textArea.style.fontFamily = settings.fontFamily
+    textArea.style.fontWeight = settings.fontWeight
+    const root = document.documentElement;
+    //By default the extension is in darktheme set by css.
+    if (settings.theme === false) {
+        //Set light theme
+        root.style.setProperty('--color', '#fdf8c8');
+        root.style.setProperty('--text', 'Black');
+        root.style.setProperty('--left-guide-color', '#d0a090');
+        root.style.setProperty('--line-color', '#ccd');
+    }
+}
 
+window.onload = function () {
+    textArea.value = fetchContentFromStorage();
+    saveMemento(textArea.value);
 
+    if (localStorage.getItem('settings') === null) {
+        settings = {
+            fontSize: 14,
+            fontFamily: 'Arial',
+            fontWeight: 'Normal',
+            theme: true
+        }
+        localStorage.setItem('settings', JSON.stringify(settings))
+    }
+    updateCSStoMatchSettings()
+};
 
 
 
 
 
 /* Text Area Section */
-
 function fetchContentFromStorage() {
     try {
         var JSONIFIEDtext = localStorage.getItem('content');
@@ -94,10 +131,6 @@ function saveContentToStorage() {
     var JSONIFIEDtext = JSON.stringify(text);
     localStorage.setItem('content', JSONIFIEDtext);
 }
-window.onload = function () {
-    textArea.value = fetchContentFromStorage();
-    saveMemento(textArea.value);
-};
 textArea.addEventListener('input', () => {
     // Called whenever an edit is done to the page.
     saveContentToStorage();
@@ -170,18 +203,18 @@ document.addEventListener('DOMContentLoaded', function () {
     })
 
 
-    var PasteButton = document.getElementById("copy-btn");
+    var PasteButton = document.getElementById("paste-btn");
     PasteButton.addEventListener('click', function () {
- 
-        let paste = (event.clipboardData || window.clipboardData).getData("text");
-        const selection = window.getSelection();
-        if (!selection.rangeCount) return;
-        selection.deleteFromDocument();
-        selection.getRangeAt(0).insertNode(document.createTextNode(paste));
-        selection.collapseToEnd();
-
-    
+        let start = textArea.selectionStart
+        let end = textArea.selectionEnd
+        let textCurrent = textArea.value;
+        let textBefore = textCurrent.substring(-1, start);
+        let textAfter = textCurrent.substring(end, textArea.length);
+        let clipboardContents = getClipboard()
+        textArea.value = textBefore + clipboardContents + textAfter;
+        saveContentToStorage();
     })
+
 
 
 
@@ -204,12 +237,13 @@ document.addEventListener('DOMContentLoaded', function () {
         var fontSize = parseFloat(style);
         if (fontSize < 32) {
             textArea.style.fontSize = (fontSize + 2) + 'px';
-        }    })
+        }
+    })
 
 
     var ZoomOutButton = document.getElementById("zoomout-btn");
     ZoomOutButton.addEventListener('click', function () {
-        
+
         var style = window.getComputedStyle(textArea, null).getPropertyValue('font-size');
         var fontSize = parseFloat(style);
         if (fontSize > 10) {
@@ -222,9 +256,9 @@ document.addEventListener('DOMContentLoaded', function () {
     ViewModeButton.addEventListener('click', function () {
         if (textArea.readOnly) {
             textArea.readOnly = false
-          } else {
+        } else {
             textArea.readOnly = true
-          }
+        }
     })
 
 

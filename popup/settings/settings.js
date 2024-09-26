@@ -15,22 +15,8 @@ var themeToggleInput = document.getElementById('darkmode-toggle')
 var settings
 
 
-/* onClick Listener Section */
-function addClickEvents() {
-    SaveButton.addEventListener('click', function () {
-        saveSettings();
-        window.location.href = '../popup/popup.html';
-    })
-    ResetButton.addEventListener('click', function () {
-        resetSettings();
-    })
-    CloseButton.addEventListener('click', function () {
-        window.location.href = '../popup/popup.html';
-    })
-    themeToggleInput.addEventListener('click', function () {
-        //Change page theme to match the state
-    })
-}
+
+
 
 
 
@@ -51,13 +37,36 @@ const saveSettings = () => {
 
 };
 
-//resets the values of the input fields
+
+
+
+//resets the values of the input fields & does not save the settings to localStorage
 const resetSettings = () => {
     FontSizeInput.value = 14
     FontFamilyInput.value = 'Arial'
     FontWeightInput.value = 'Normal'
-    themeToggleInput.checked  = false
+    themeToggleInput.checked  = true
 };
+
+
+
+
+/* onClick Listener Section */
+function addClickEvents() {
+    SaveButton.addEventListener('click', function () {
+        saveSettings();
+        window.location.href = '../popup/popup.html';
+    })
+    ResetButton.addEventListener('click', function () {
+        resetSettings();
+    })
+    CloseButton.addEventListener('click', function () {
+        window.location.href = '../popup/popup.html';
+    })
+    themeToggleInput.addEventListener('click', function () {
+        //Change page theme to match the state
+    })
+}
 
 
 
@@ -69,17 +78,12 @@ function representSettings() {
     themeToggleInput.checked = settings.theme
 }
 
+
 //onLoad function calls
 window.onload = function  () {
     settings = JSON.parse(localStorage.getItem('settings'))
     representSettings()
     addClickEvents()
 };
-
-
-
-
-
-
 
 

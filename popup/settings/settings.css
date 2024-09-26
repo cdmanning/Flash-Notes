@@ -3,11 +3,14 @@
     --font-size: 14px;
     --font-family: Arial;
     --font-weight: normal;
+    --button-hover: #444A52;
 
-    --dark-color: #3c4043;
-    --dark-text: White;
-    --dark-color-button-hover: #444A52;
-    --light-color: #202124;
+
+
+
+    --color: #3c4043;
+    --text: White;
+    --color-2: #202124;
 }
 
 
@@ -19,12 +22,12 @@ body {
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
-    background-color: var(--light-color);
-    color: var(--dark-text);
+    background-color: var(--color-2);
+    color: var(--text);
 }
 
 header {
-    border-bottom: 1px solid var(--dark-color-button-hover);
+    border-bottom: 1px solid var(--button-hover);
 }
 
 header h1 {
@@ -83,14 +86,14 @@ label {
     width: 1%;
     min-width: 0;
     margin-bottom: 0;
-    background-color: var(--dark-color);
+    background-color: var(--color);
 
 
 
 
 
 
-    color: var(--dark-text);
+    color: var(--text);
 
 
 
@@ -105,7 +108,7 @@ label {
     line-height: 1.5;
 
     background-clip: padding-box;
-    border: 1px solid var(--dark-color-button-hover);
+    border: 1px solid var(--button-hover);
 
 
     border-radius: 0.25rem 0rem 0rem 0.25rem;
@@ -132,12 +135,12 @@ label {
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
-    color: var(--dark-text);
+    color: var(--text);
     text-align: center;
     white-space: nowrap;
-    background-color: var(--dark-color);
+    background-color: var(--color);
 
-    border: 1px solid var(--dark-color-button-hover);
+    border: 1px solid var(--button-hover);
     border-radius: 0.25rem;
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
@@ -161,12 +164,11 @@ input[type=number]::-webkit-inner-spin-button {
 }
 
 
+.inputToggle:checked {
 
-#font-size-input {}
+}
 
-#font-family-select {}
 
-#font-weight-select {}
 
 
 
@@ -180,7 +182,7 @@ footer {
 
     justify-content: flex-end;
     padding: 0.75rem;
-    border-top: 1px solid var(--dark-color-button-hover);
+    border-top: 1px solid var(--button-hover);
     border-bottom-right-radius: calc(0.3rem - 1px);
     border-bottom-left-radius: calc(0.3rem - 1px);
 
@@ -207,9 +209,9 @@ footer {
     line-height: 1.5;
     border-radius: 0.25rem;
     transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-    color: var(--dark-text);
-    background-color: var(--dark-color);
-    border-color: var(--dark-color-button-hover);
+    color: var(--text);
+    background-color: var(--color);
+    border-color: var(--button-hover);
 }
 
 #footer-btn:hover {}
