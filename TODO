@@ -1,1 +1,6 @@
-Check if undo/redo state is diffrent that previous state and if not then don't add it to the stack
+1. Add additional themes.
+2. Create theme specific "File Menu" theming. 
+3. Add the ability to have multiple diffrent notes pages. 
+4. Add the ability to copy high-lighted text directly to a note. 
+5. Add the ability to use canvas notes. With drawings!
+6. Add the ability to increment font size by clicking up/down arrows.

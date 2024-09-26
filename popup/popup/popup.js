@@ -1,8 +1,6 @@
 /* Global textArea Object */
 const textArea = document.getElementById('notes');
 
-
-
 /* Button Functions Callable Section */
 function print(content) {
     w = window.open();
@@ -76,9 +74,6 @@ function copySelectedText() {
     }
 }
 
-
-
-
 function updateCSStoMatchSettings() {
     settings = JSON.parse(localStorage.getItem('settings'))
     textArea.style.fontSize = settings.fontSize
@@ -111,10 +106,6 @@ window.onload = function () {
     updateCSStoMatchSettings()
 };
 
-
-
-
-
 /* Text Area Section */
 function fetchContentFromStorage() {
     try {
@@ -135,9 +126,6 @@ textArea.addEventListener('input', () => {
     // Called whenever an edit is done to the page.
     saveContentToStorage();
 })
-
-
-
 
 /* onClick Listener Section */
 document.addEventListener('DOMContentLoaded', function () {
@@ -180,10 +168,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     })
 
-
-
-
-
     /* Edit Menu */
     var UndoButton = document.getElementById("undo-btn");
     UndoButton.addEventListener('click', function () {
@@ -214,10 +198,6 @@ document.addEventListener('DOMContentLoaded', function () {
         textArea.value = textBefore + clipboardContents + textAfter;
         saveContentToStorage();
     })
-
-
-
-
 
     var DeleteButton = document.getElementById("delete-btn");
     DeleteButton.addEventListener('click', function () {
@@ -271,11 +251,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 })
 
-
-
-
-
-
 /* Memento Section */
 const mementos = []
 const redo_mementos = []
@@ -301,7 +276,6 @@ function redo() {
         saveContentToStorage()
     }
 }
-
 
 /* Text Area Listeners */
 // Save memento on each keydown
