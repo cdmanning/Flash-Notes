@@ -1,0 +1,216 @@
+:root {
+    /* Nav Theme */
+    --nav-color: #343a40;
+    --nav-text: White;
+    --nav-color-button-hover: #444A52;
+
+    /* Light Theme */
+    --light-color: #fdf8c8;
+    --light-text: Black;
+    --light-left-guide-color: #d0a090;
+    --light-line-color: #ccd;
+    
+    /* Dark Theme */
+    --color: #202124;
+    --text: #bdc1c6;
+    --left-guide-color: #294959;
+    --line-color: #3c4043;
+
+    /* Static Theming */
+    --line-height: 1.5;
+
+    /* User Settings */
+    --font-size: 14px;
+    
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    background-color: var(--nav-color);
+    height: 38px;
+    box-sizing: border-box;
+    display: block;
+    color: #212529;
+    text-align: left;
+    padding-top: 4px;
+}
+
+
+
+.dropdown {
+    display: inline-block;
+    margin-left: 5;
+    margin-right: 0;
+    position: relative;
+}
+
+.first-button {
+    margin-left: 30px;
+}
+
+.dropdown-btn {
+    white-space: nowrap;
+    border: none;
+}
+
+.dropdown-btn::after {
+    display: inline-block;
+    margin-left: 0.255em;
+    vertical-align: 0.255em;
+    content: "";
+    border-top: 0.3em solid;
+    border-right: 0.3em solid transparent;
+    border-bottom: 0;
+    border-left: 0.3em solid transparent;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--nav-color);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+
+}
+
+.dropdown-content a {
+    color: var(--nav-text);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--nav-color-button-hover);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+button {
+    color: var(--nav-text);
+    background-color: var(--nav-color);
+    border-color: var(--nav-color);
+    display: inline-block;
+    border: 1px solid transparent;
+    padding: 0.375rem 0.75rem;
+    text-align: center;
+    vertical-align: middle;
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+main {
+    margin: 0;
+    height: calc(100% - 38px);
+}
+
+textarea {
+    /* Type Face Settings */
+    font-size: var(--font-size);
+    font-family: Arial;
+    font-weight: normal;
+
+    /* Line Generation */
+    background-image: linear-gradient(90deg, var(--left-guide-color) 1px, var(--left-guide-color) 1px), linear-gradient(var(--color), var(--color) 23px, var(--line-color) 23px, var(--line-color) 24px, var(--color) 24px);
+    background-size: 2px 100%, 100% 24px;
+    background-position: 40px top, left 0px;
+    background-repeat: no-repeat, repeat;
+    line-height: 24px !important;
+    background-attachment: local;
+
+    /* Default Styling */
+    background-color: var(--color-);
+    color: var(--text);
+    padding-top: 3px;
+    padding-left: 50px;
+    padding-right: 50px;
+    outline: none;
+    border: 0;
+    resize: none;
+    width: 693px;
+}
+
+
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color);
+
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+
+
+
+
+
+
+/* Icon Managment */
+@font-face {
+    font-family: 'Material Icons';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Material Icons'),
+        local('MaterialIcons-Regular'),
+        url(../font/wof.woff2) format('woff2'),
+        url(../font/MaterialIcons-Regular.ttf) format('truetype');
+}
+
+.material-icons {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'liga';
+    vertical-align: middle;
+}
+
+
+
+/* Settings Page CSS */
+#settings_page {
+    width: 614; /* max: 1000px */
+    height: 593px; /* max: 750px */
+}

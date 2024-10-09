@@ -1,0 +1,78 @@
+<html lang="en" id="settings_page">
+
+<head>
+    <meta charset="utf-8">
+    <title>Notepad</title>
+    <meta name="description" content="Notepad extension for saving notes in the browser.">
+    <link rel="stylesheet" type="text/css" href="settings.css">
+</head>
+<body>
+    <header>
+        <h1>Settings</h1>
+    </header>
+    <main>
+        <div class="form-group">
+            <label>Font size</label>
+            <div class="input-group">
+                <input type="number" id="font-size-input" class="form-control">
+                <div class="input-group-append">
+                    <span class="input-group-text">px</span>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Font family</label>
+            <select id="font-family-select" class="form-control">
+                <option id="arial_font">Arial</option>
+                <option id="courier_font">Courier</option>
+                <option id="courier_new_font">'Courier New'</option>
+                <option id="georgia_font">Georgia</option>
+                <option id="helvetica_font">Helvetica</option>
+                <option id="lucida_console_font">'Lucida Console'</option>
+                <option id="monospace_font">monospace</option>
+                <option id="sans_serif_font">sans-serif</option>
+                <option id="serif_font">serif</option>
+                <option id="times_font">Times</option>
+                <option id="times_new_roman_font">'Times New Roman'</option>
+                <option id="verdana_font">Verdana</option>
+
+
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Font weight</label>
+            <div class="input-group">
+                <select id="font-weight-select" class="form-control">
+                    <option>Normal</option>
+                    <option id="bold">Bold</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Theme</label>
+            <div class=" settings-switch">
+                <input class="inputToggle" type="checkbox" id="darkmode-toggle">
+                <label class="switchLabel" if="switchLabel" for="darkmode-toggle"></label>
+            </div>
+        </div>
+    </main>
+
+
+
+
+    <footer>
+        <button class="footer-btn" id="save-btn">Save</button>
+        <button class="footer-btn" id="restore-btn">Restore Defaults</button>
+        <button class="footer-btn" id="close-btn">Close</button>
+    </footer>
+    </div>
+
+
+
+
+    <script async src="settings.js"></script>
+
+
+</body>
+
+</html>
