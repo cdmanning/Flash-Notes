@@ -1,7 +1,6 @@
-/* Global textArea Object */
+/* textArea Object */
 const textArea = document.getElementById('notes');
 
-/* Button Functions Callable Section */
 function print(content) {
     w = window.open();
     w.document.write(content);
@@ -80,7 +79,7 @@ function updateCSStoMatchSettings() {
     textArea.style.fontFamily = settings.fontFamily
     textArea.style.fontWeight = settings.fontWeight
     const root = document.documentElement;
-    //By default the extension is in darktheme set by css.
+    //By default the extension is in darktheme
     if (settings.theme === false) {
         //Set light theme
         root.style.setProperty('--color', '#fdf8c8');
@@ -93,7 +92,6 @@ function updateCSStoMatchSettings() {
 window.onload = function () {
     textArea.value = fetchContentFromStorage();
     saveMemento(textArea.value);
-
     if (localStorage.getItem('settings') === null) {
         settings = {
             fontSize: 14,
@@ -106,7 +104,6 @@ window.onload = function () {
     updateCSStoMatchSettings()
 };
 
-/* Text Area Section */
 function fetchContentFromStorage() {
     try {
         var JSONIFIEDtext = localStorage.getItem('content');
@@ -123,11 +120,11 @@ function saveContentToStorage() {
     localStorage.setItem('content', JSONIFIEDtext);
 }
 textArea.addEventListener('input', () => {
-    // Called whenever an edit is done to the page.
+    // Updates saved content with every input to text area
     saveContentToStorage();
 })
 
-/* onClick Listener Section */
+/* onClick Listeners */
 document.addEventListener('DOMContentLoaded', function () {
 
     /* File Menu */
@@ -186,7 +183,6 @@ document.addEventListener('DOMContentLoaded', function () {
         copySelectedText()
     })
 
-
     var PasteButton = document.getElementById("paste-btn");
     PasteButton.addEventListener('click', function () {
         let start = textArea.selectionStart
@@ -208,7 +204,6 @@ document.addEventListener('DOMContentLoaded', function () {
         textArea.select();
     })
 
-
     /* View menu */
     var ZoomInButton = document.getElementById("zoomin-btn");
     ZoomInButton.addEventListener('click', function () {
@@ -220,7 +215,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     })
 
-
     var ZoomOutButton = document.getElementById("zoomout-btn");
     ZoomOutButton.addEventListener('click', function () {
 
@@ -231,7 +225,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     })
 
-
     var ViewModeButton = document.getElementById("viewmode-btn");
     ViewModeButton.addEventListener('click', function () {
         if (textArea.readOnly) {
@@ -241,14 +234,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     })
 
-
-
     var settingsButton = document.getElementById("settings-btn")
     settingsButton.addEventListener('click', function () {
         window.location.href = "../settings/settings.html";
     })
-
-
 })
 
 /* Memento Section */
@@ -278,6 +267,7 @@ function redo() {
 }
 
 /* Text Area Listeners */
+
 // Save memento on each keydown
 textArea.addEventListener('keydown', () => {
     saveMemento(textArea.value);
@@ -294,5 +284,4 @@ textArea.addEventListener('keydown', function (e) {
         this.selectionStart =
             this.selectionEnd = start + 1;
     }
-});
-
+})  ;

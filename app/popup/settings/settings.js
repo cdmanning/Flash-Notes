@@ -1,5 +1,3 @@
-// Light = false, Dark = true
-
 //onClick buttons
 var SaveButton = document.getElementById('save-btn');
 var ResetButton = document.getElementById('restore-btn');
@@ -14,14 +12,6 @@ var themeToggleInput = document.getElementById('darkmode-toggle')
 //settings object
 var settings
 
-
-
-
-
-
-
-
-
 //stores settings in localStorage
 const saveSettings = () => {
 
@@ -34,22 +24,15 @@ const saveSettings = () => {
     }
     //stores settings object in localStorage
     localStorage.setItem('settings', JSON.stringify(settings))
-
 };
-
-
-
 
 //resets the values of the input fields & does not save the settings to localStorage
 const resetSettings = () => {
     FontSizeInput.value = 14
     FontFamilyInput.value = 'Arial'
     FontWeightInput.value = 'Normal'
-    themeToggleInput.checked  = true
+    themeToggleInput.checked = true
 };
-
-
-
 
 /* onClick Listener Section */
 function addClickEvents() {
@@ -64,11 +47,9 @@ function addClickEvents() {
         window.location.href = '../popup/popup.html';
     })
     themeToggleInput.addEventListener('click', function () {
-        //Change page theme to match the state
+         // TODO: Change page theme to match the state
     })
 }
-
-
 
 //Syncs the values of the input fields with the localStorage
 function representSettings() {
@@ -78,12 +59,9 @@ function representSettings() {
     themeToggleInput.checked = settings.theme
 }
 
-
 //onLoad function calls
-window.onload = function  () {
+window.onload = function () {
     settings = JSON.parse(localStorage.getItem('settings'))
     representSettings()
     addClickEvents()
 };
-
-

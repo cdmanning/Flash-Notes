@@ -79,7 +79,6 @@ label {
     transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
 }
 
-
 .input-group-append {
     margin-left: -1px;
     display: flex;
@@ -208,9 +207,6 @@ footer {
     font-weight: bold;
 }
 
-
-
-
 :root {
     --width: 100px;
     --height: 100px;
@@ -220,6 +216,7 @@ footer {
     --afterwidth: 18px;
 
 }
+
 .settings-switch {
     margin: 0;
     display: flex;
@@ -276,7 +273,6 @@ footer {
 .inputToggle:checked+.switchLabel::after {
     background: linear-gradient(180deg, rgb(6, 27, 215), rgb(53, 53, 182));
 }
-
 
 .setting-switch-label {
     display: inline-block;

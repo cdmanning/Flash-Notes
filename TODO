@@ -1,6 +1,6 @@
-1. Add additional themes.
-2. Create theme specific "File Menu" theming. 
-3. Add the ability to have multiple diffrent notes pages. 
-4. Add the ability to copy high-lighted text directly to a note. 
-5. Add the ability to use canvas notes. With drawings!
-6. Add the ability to increment font size by clicking up/down arrows.
+- [ ] Implement alternative themes 
+- [ ] Create theme-specific styling for the "File Menu"
+- [ ] Add the functionality to switch between multiple notes pages 
+- [ ] Allow users to copy highlighted text directly into the active note. 
+- [ ] Add the ability to use canvas notes (Graphics Tablet Support)
+- [ ] Fix issue where printing notes doesn't include new-line characters. 

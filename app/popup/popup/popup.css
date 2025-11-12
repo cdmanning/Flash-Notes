@@ -9,7 +9,7 @@
     --light-text: Black;
     --light-left-guide-color: #d0a090;
     --light-line-color: #ccd;
-    
+
     /* Dark Theme */
     --color: #202124;
     --text: #bdc1c6;
@@ -21,7 +21,6 @@
 
     /* User Settings */
     --font-size: 14px;
-    
 }
 
 * {
@@ -47,8 +46,6 @@ header {
     text-align: left;
     padding-top: 4px;
 }
-
-
 
 .dropdown {
     display: inline-block;
@@ -150,8 +147,6 @@ textarea {
     width: 693px;
 }
 
-
-
 /* Scrollbar Styling */
 ::-webkit-scrollbar {
     width: 10px;
@@ -159,23 +154,15 @@ textarea {
 
 ::-webkit-scrollbar-track {
     background: var(--color);
-
 }
 
 ::-webkit-scrollbar-thumb {
     background: #888;
-
 }
 
 ::-webkit-scrollbar-thumb:hover {
     background: #555;
 }
-
-
-
-
-
-
 
 /* Icon Managment */
 @font-face {
@@ -207,10 +194,8 @@ textarea {
     vertical-align: middle;
 }
 
-
-
 /* Settings Page CSS */
 #settings_page {
-    width: 614; /* max: 1000px */
-    height: 593px; /* max: 750px */
+    width: 614;
+    height: 593px;
 }
