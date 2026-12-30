@@ -1,6 +1,8 @@
-- [ ] Implement alternative themes 
-- [ ] Create theme-specific styling for the "File Menu"
-- [ ] Add the functionality to switch between multiple notes pages 
-- [ ] Allow users to copy highlighted text directly into the active note. 
-- [ ] Add the ability to use canvas notes (Graphics Tablet Support)
-- [ ] Fix issue where printing notes doesn't include new-line characters. 
+- [ ] Add a "Plain" paper theme without background lines
+- [ ] Add a "Cherry" theme with a light pink and red palette
+- [ ] Set the default theme to `light` for new users
+- [ ] Add tabbed note switching at the top of the editor
+- [ ] Add theme-aware styling for the File Menu bar
+- [ ] Add canvas-based note drawing
+- [ ] Resolve newline-stripping issue when printing notes
+
